@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farewell 2026 Invite</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #0f3460; color: white; text-align: center; margin: 0; padding: 20px; overflow: hidden; }
+        .card { background: #16213e; border-radius: 15px; padding: 20px; max-width: 450px; margin: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative; z-index: 10; }
+        .hidden { display: none; }
+        button { background: #e94560; color: white; border: none; padding: 12px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 15px; width: 80%; }
+        #game-container { width: 100%; height: 300px; background: #1a1a2e; position: relative; overflow: hidden; border-radius: 10px; margin: 10px 0; border: 2px dashed #e94560; }
+        .target { width: 50px; height: 50px; background: #f9d342; border-radius: 50%; position: absolute; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 0 10px #f9d342; transition: transform 0.1s; }
+        .meme-img { width: 100%; border-radius: 10px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="card">
+        <h2>🎁 Catch the Surprise!</h2>
+        <p>Aage badhne ke liye 5 Gifts catch karein!</p>
+        <div id="game-container">
+            <div id="target" class="target">🎁</div>
+        </div>
+        <p>Gifts Collected: <span id="score">0</span>/5</p>
+        <button id="nextBtn" class="hidden" onclick="nextStep(2)">Proceed to Invite ✨</button>
+    </div>
+
+    <div id="step2" class="card hidden">
+        <h2>🌸 Special Invitation</h2>
+        <p>Dear Teachers, Staff, and Seniors,</p>
+        <p>Aap sabhi hamare school ki jaan hain. Is farewell party mein aapka hona hamare liye sabse bada gift hoga.</p>
+        <button onclick="nextStep(3)">Check Venue & Details</button>
+    </div>
+
+    <div id="step3" class="card hidden">
+        <h2>🎉 Party Details</h2>
+        <p>📍 <b>Venue:</b> School Main Auditorium</p>
+        <p>⏰ <b>Time:</b> 4:00 PM onwards</p>
+        <p>🍕 <b>Food:</b> Snacks, Dinner & Desserts</p>
+        <hr>
+        <h3>Hume aapka intezaar rahega! ❤️</h3>
+        <button onclick="nextStep(4)">Wait... One Last Thing!</button>
+    </div>
+
+    <div id="step4" class="card hidden">
+        <h2>Don't Forget! 😂</h2>
+        <img src="https://media.makeameme.org/created/dekho-bhai-khana.jpg" class="meme-img" alt="Meme">
+        <p>Khaana kha ke hi jaana hai!</p>
+        <p><b>See you there!</b></p>
+    </div>
+
+    <script>
+        let score = 0;
+        const target = document.getElementById('target');
+        const scoreEl = document.getElementById('score');
+        const nextBtn = document.getElementById('nextBtn');
+        const container = document.getElementById('game-container');
+
+        function moveTarget() {
+            const maxX = container.clientWidth - 50;
+            const maxY = container.clientHeight - 50;
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            target.style.left = randomX + 'px';
+            target.style.top = randomY + 'px';
+        }
+
+        target.addEventListener('click', function() {
+            score++;
+            scoreEl.innerText = score;
+            target.style.transform = 'scale(1.2)';
+            setTimeout(() => target.style.transform = 'scale(1)', 100);
+            
+            if (score >= 5) {
+                target.style.display = 'none';
+                nextBtn.classList.remove('hidden');
+            } else {
+                moveTarget();
+            }
+        });
+
+        // Initial Position
+        moveTarget();
+
+        function nextStep(s) {
+            document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+            document.getElementById('step' + s).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
